@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveLink - Cute Proposal Page</title>
+  <meta name="description" content="Create a cute love proposal page with a shareable link." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="hero">
+      <div class="badge">💌 LoveLink Generator</div>
+      <h1>Make your special someone say <span>YES</span></h1>
+      <p>Create a cute proposal page, preview it, and share it with one link.</p>
+    </section>
+
+    <section class="builder-card" id="builder">
+      <div class="form-panel">
+        <h2>Create your page</h2>
+
+        <label>
+          Their Name
+          <input id="theirName" type="text" placeholder="Aastha" maxlength="30" />
+        </label>
+
+        <label>
+          Your Name
+          <input id="yourName" type="text" placeholder="Someone special" maxlength="30" />
+        </label>
+
+        <label>
+          Pick Your Question
+          <select id="questionSelect">
+            <option>Will you be my girlfriend?</option>
+            <option>Will you forever be mine?</option>
+            <option>Will you go on a date with me?</option>
+            <option>Will you be my Valentine?</option>
+            <option value="custom">Write your own...</option>
+          </select>
+        </label>
+
+        <label id="customQuestionWrap" class="hidden">
+          Custom Question
+          <input id="customQuestion" type="text" placeholder="Write your cute question here..." maxlength="80" />
+        </label>
+
+        <label>
+          Your Message after YES
+          <textarea id="yesMessage" rows="4" maxlength="180" placeholder="You're the best thing that's ever happened to me."></textarea>
+        </label>
+
+        <div class="actions">
+          <button class="primary" id="previewBtn">✨ Preview Your Page</button>
+          <button class="secondary" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="preview-panel">
+        <div class="phone">
+          <div class="phone-top">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="preview-screen" id="previewScreen">
+            <div class="cute-character">🐼</div>
+            <p class="mini-label">PREVIEW · lovelink.page</p>
+            <h3 id="previewQuestion">Will you be my girlfriend?</h3>
+            <p class="from-line">From: <strong id="previewFrom">Someone special</strong></p>
+
+            <div class="yes-no-area">
+              <button id="yesBtn" class="yes-btn">Yes ❤️</button>
+              <button id="noBtn" class="no-btn">No</button>
+            </div>
+
+            <div id="successBox" class="success-box hidden">
+              <h3>Yay! I knew you'd say YES! ❤️</h3>
+              <p id="successMessage">You're the best thing that's ever happened to me.</p>
+              <div class="celebration">🎉💖✨</div>
+            </div>
+
+            <button class="share-btn" id="shareBtn">Generate Shareable Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="shareModal">
+    <div class="modal-card">
+      <button class="close" id="closeModal">×</button>
+      <h2>Your link is ready 💕</h2>
+      <p>Copy and send it to your special person.</p>
+      <input id="shareLink" readonly />
+      <div class="modal-actions">
+        <button class="primary" id="copyBtn">Copy Link</button>
+        <a class="whatsapp" id="whatsappBtn" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p class="note">This demo uses URL parameters, so it works on any static hosting.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
